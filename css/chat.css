@@ -1,0 +1,38 @@
+body {
+  font-family: Arial, sans-serif;
+}
+
+.chat-box {
+  background-color: #efeae2;
+}
+
+.message {
+  max-width: 70%;
+  padding: 8px 12px;
+  margin: 6px 0;
+  border-radius: 10px;
+  clear: both;
+  display: inline-block;
+}
+
+.message.customer {
+  background-color: #d9fdd3;
+  float: right;
+  text-align: right;
+}
+
+.message.support {
+  background-color: #ffffff;
+  float: left;
+  text-align: left;
+}
+
+.sidebar-item {
+  cursor: pointer;
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+}
+
+.sidebar-item:hover {
+  background-color: #f5f5f5;
+}

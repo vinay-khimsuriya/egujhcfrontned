@@ -1,0 +1,35 @@
+<div id="supportList" class="list-group">
+</div>
+
+<script>
+$(document).ready(function () {
+  const user = window.TokenManager.getUser();
+
+  if (user.designation === "customer") {
+    $.get("http://localhost:8080/support/available", function (supports) {
+      if (supports.length === 0) {
+        $("#supportList").html("<p>No support available right now.</p>");
+        return;
+      }
+
+      supports.forEach(support => {
+        $("#supportList").append(`
+          <button class="list-group-item list-group-item-action support-btn"
+            data-id="${support.id}">
+            ${support.name} (${support.status})
+          </button>
+        `);
+      });
+
+      $(".support-btn").click(function () {
+        const supportId = $(this).data("id");
+        $.post(`http://localhost:8080/chat-session/request?customerId=${user.id}&supportId=${supportId}`,
+          function (session) {
+            alert("Chat request sent. Please wait for support to accept.");
+          }
+        );
+      });
+    });
+  }
+});
+</script>

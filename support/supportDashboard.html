@@ -1,0 +1,48 @@
+<div id="pendingRequests" class="list-group">
+  
+</div>
+
+<script>
+$(document).ready(function () {
+  const user = window.TokenManager.getUser();
+
+  if (user.designation === "support") {
+    function loadRequests() {
+      $.get(`http://localhost:8080/chat-session/support/${user.id}/pending`, function (requests) {
+        $("#pendingRequests").empty();
+
+        requests.forEach(req => {
+          $("#pendingRequests").append(`
+            <div class="list-group-item d-flex justify-content-between">
+              Customer: ${req.customerId}
+              <div>
+                <button class="btn btn-sm btn-success accept-btn" data-id="${req.id}">Accept</button>
+                <button class="btn btn-sm btn-danger reject-btn" data-id="${req.id}">Reject</button>
+              </div>
+            </div>
+          `);
+        });
+
+        $(".accept-btn").click(function () {
+          const id = $(this).data("id");
+          $.post(`http://localhost:8080/chat-session/accept/${id}`, function (session) {
+            alert("Chat accepted. Redirecting...");
+            window.location.href = `chat.html?sessionId=${session.id}`;
+          });
+        });
+
+        $(".reject-btn").click(function () {
+          const id = $(this).data("id");
+          $.post(`http://localhost:8080/chat-session/reject/${id}`, function () {
+            alert("Chat request rejected.");
+            loadRequests();
+          });
+        });
+      });
+    }
+
+    loadRequests();
+    setInterval(loadRequests, 5000); 
+  }
+});
+</script>
